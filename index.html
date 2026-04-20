@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Robert Schlage — Crypto Product Strategy & Protocol Research</title>
+<meta name="description" content="Protocol-grade research and product memos on emerging on-chain markets — stablecoins, restaking, cross-chain infrastructure, prediction markets, and identity." />
+<meta name="author" content="Robert Schlage" />
+
+<!-- Open Graph -->
+<meta property="og:title" content="Robert Schlage — Crypto Product Strategy & Protocol Research" />
+<meta property="og:description" content="Whitepapers and product memos on underbuilt corners of crypto." />
+<meta property="og:type" content="website" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #0B0B0C;
+    --bg-elev: #111113;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --ink: #EDEDEE;
+    --ink-muted: #A1A1A6;
+    --ink-faint: #6E6E73;
+    --accent: #A8C8B4;
+
+    --c-tempo:    #2AA198;
+    --c-polyglot: #7E9BF0;
+    --c-someone:  #7CB798;
+    --c-layered:  #E38888;
+    --c-signal:   #BD8BD4;
+    --c-memo:     #D4B483;
+
+    --serif: "Fraunces", Georgia, "Times New Roman", serif;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+
+    --maxw: 960px;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.65;
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 28px; }
+
+  /* Navigation */
+  nav.top {
+    padding: 28px 0 24px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 80px;
+  }
+  nav.top .wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+  }
+  nav.top .name {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  nav.top .links { display: flex; gap: 28px; }
+  nav.top a {
+    color: var(--ink-muted);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color .15s;
+  }
+  nav.top a:hover { color: var(--ink); }
+
+  /* Hero */
+  .hero { padding: 40px 0 120px; }
+  .hero .eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 32px;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(44px, 7vw, 76px);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    margin: 0 0 28px;
+    color: var(--ink);
+  }
+  .hero .tagline {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(22px, 3vw, 28px);
+    line-height: 1.4;
+    color: var(--ink-muted);
+    margin: 0 0 40px;
+    max-width: 700px;
+  }
+  .hero p {
+    font-size: 18px;
+    line-height: 1.65;
+    color: var(--ink-muted);
+    max-width: 640px;
+    margin: 0 0 44px;
+  }
+  .hero .cta { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block;
+    padding: 12px 22px;
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all .15s;
+    border: 1px solid transparent;
+  }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .btn-primary:hover { background: #fff; }
+  .btn-ghost {
+    color: var(--ink);
+    border-color: var(--border-strong);
+  }
+  .btn-ghost:hover { border-color: var(--ink); }
+
+  /* Section headings */
+  section { padding: 72px 0; border-top: 1px solid var(--border); }
+  section.no-rule { border-top: none; }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+  .section-head .num {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-faint);
+    letter-spacing: 0.1em;
+  }
+  h2 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 36px;
+    letter-spacing: -0.02em;
+    margin: 0;
+    color: var(--ink);
+  }
+  .section-intro {
+    font-size: 17px;
+    color: var(--ink-muted);
+    max-width: 640px;
+    margin: 0 0 48px;
+    line-height: 1.7;
+  }
+
+  /* About */
+  .about p {
+    font-size: 18px;
+    line-height: 1.75;
+    color: var(--ink);
+    margin: 0 0 24px;
+    max-width: 680px;
+  }
+  .about p:last-child { color: var(--ink-muted); }
+
+  /* Card grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  @media (max-width: 720px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    display: block;
+    padding: 28px 28px 32px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color .2s, transform .2s, background .2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--card-accent, var(--accent));
+    opacity: 0.8;
+  }
+  .card:hover {
+    border-color: var(--border-strong);
+    background: #161618;
+  }
+  .card .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--card-accent, var(--accent));
+    margin-bottom: 16px;
+  }
+  .card .tag .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .card h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 22px;
+    letter-spacing: -0.015em;
+    margin: 0 0 6px;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+  .card .subtitle {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 15px;
+    color: var(--ink-muted);
+    margin: 0 0 18px;
+    line-height: 1.45;
+  }
+  .card .desc {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--ink-muted);
+    margin: 0 0 20px;
+  }
+  .card .meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-faint);
+    letter-spacing: 0.08em;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .card .meta .arrow {
+    margin-left: auto;
+    color: var(--card-accent, var(--accent));
+    font-size: 13px;
+  }
+
+  /* Brief variant — slimmer */
+  .card.brief { padding: 22px 24px 26px; }
+  .card.brief h3 { font-size: 19px; }
+
+  /* Contact */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 14px 24px;
+    max-width: 480px;
+    margin-top: 8px;
+  }
+  .contact-grid dt {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    padding-top: 3px;
+  }
+  .contact-grid dd {
+    margin: 0;
+    color: var(--ink);
+  }
+  .contact-grid a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border-strong);
+    transition: border-color .15s;
+  }
+  .contact-grid a:hover { border-color: var(--ink); }
+
+  /* Footer */
+  footer {
+    padding: 60px 0 80px;
+    border-top: 1px solid var(--border);
+    color: var(--ink-faint);
+    font-size: 13px;
+  }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  /* Accent utility classes */
+  .c-tempo    { --card-accent: var(--c-tempo); }
+  .c-polyglot { --card-accent: var(--c-polyglot); }
+  .c-someone  { --card-accent: var(--c-someone); }
+  .c-layered  { --card-accent: var(--c-layered); }
+  .c-signal   { --card-accent: var(--c-signal); }
+  .c-memo     { --card-accent: var(--c-memo); }
+
+  /* Anchors for in-page links land below sticky header comfortably */
+  section[id] { scroll-margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap">
+    <div class="name">Robert Schlage</div>
+    <div class="links">
+      <a href="#writing">Writing</a>
+      <a href="#briefs">Briefs</a>
+      <a href="#memos">Memos</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Portfolio · April 2026</div>
+    <h1>Crypto product strategy<br/>and protocol research.</h1>
+    <p class="tagline">A body of work on the parts of crypto that still feel unfinished.</p>
+    <p>I write protocol-grade whitepapers and product memos on emerging on-chain markets — recurring payments, cross-chain UX, identity, restaking risk, and prediction market infrastructure. Currently exploring research analyst, APM, and early-stage product strategy roles at crypto-native companies.</p>
+    <div class="cta">
+      <a href="#writing" class="btn btn-primary">Read the writing</a>
+      <a href="mailto:robert.schlage@gmail.com" class="btn btn-ghost">Get in touch</a>
+    </div>
+  </div>
+</header>
+
+<section id="about" class="about">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">01 · About</span>
+      <h2>Approach</h2>
+    </div>
+    <p>I approach crypto the way an early analyst would approach any emerging market — by writing the problem down until the shape of a product falls out. Each piece below starts from a real gap in today's stack, walks through the mechanism design and economics, and ends with what a team would need to actually ship it.</p>
+    <p>My interests cluster around the parts of crypto that still feel unfinished: recurring payments that work for consumers, cross-chain UX that hides the chain, restaking risk that holders can reason about, prediction markets that scale beyond a handful of tokens, and identity that doesn't require biometrics. I'm based in the US, available fully remote, and open to research analyst, APM, and early-stage product strategy roles.</p>
+  </div>
+</section>
+
+<section id="writing">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">02 · Whitepapers</span>
+      <h2>Writing</h2>
+    </div>
+    <p class="section-intro">Five self-contained papers on underbuilt corners of crypto. Each is a full protocol or framework sketch — problem, mechanism, economics, and what shipping it looks like.</p>
+
+    <div class="grid">
+
+      <a class="card c-tempo" href="./whitepapers/Tempo_Whitepaper_v1.0.pdf" target="_blank" rel="noopener">
+        <span class="tag"><span class="dot"></span>Published · Whitepaper</span>
+        <h3>Tempo</h3>
+        <p class="subtitle">A stablecoin-native protocol for recurring payments.</p>
+        <p class="desc">Why the Stripe-for-stablecoins stack is still missing, what consumer-grade subscription and payroll rails look like onchain, and how Tempo competes with Sablier and Superfluid.</p>
+        <div class="meta"><span>~25 pages</span><span>PDF</span><span class="arrow">Read →</span></div>
+      </a>
+
+      <a class="card c-polyglot" href="./whitepapers/Polyglot_Whitepaper_v1.0.pdf" target="_blank" rel="noopener">
+        <span class="tag"><span class="dot"></span>Published · Whitepaper</span>
+        <h3>Polyglot</h3>
+        <p class="subtitle">Cross-chain UX through intents.</p>
+        <p class="desc">Why bridges are the number one user pain, how intent-based architectures change the tradeoffs, and what a mobile-first wallet looks like when the user never picks a chain.</p>
+        <div class="meta"><span>~22 pages</span><span>PDF</span><span class="arrow">Read →</span></div>
+      </a>
+
+      <a class="card c-someone" href="./whitepapers/Someone_Whitepaper_v1.0.pdf" target="_blank" rel="noopener">
+        <span class="tag"><span class="dot"></span>Published · Whitepaper</span>
+        <h3>Someone</h3>
+        <p class="subtitle">On-chain identity after Worldcoin.</p>
+        <p class="desc">A post-biometric approach to proof-of-personhood built on predicate-based ZK attestations. How identity plugs into airdrops, DAO governance, and DeFi credit.</p>
+        <div class="meta"><span>~17 pages</span><span>PDF</span><span class="arrow">Read →</span></div>
+      </a>
+
+      <a class="card c-layered" href="./whitepapers/LayeredSecurity_Whitepaper_v1.0.pdf" target="_blank" rel="noopener">
+        <span class="tag"><span class="dot"></span>Published · Research</span>
+        <h3>Layered Security</h3>
+        <p class="subtitle">A risk framework for restaking.</p>
+        <p class="desc">Economic security decomposition across EigenLayer, Symbiotic, and Karak. AVS slashing correlations, operator-set scoring, and what a risk-adjusted yield dashboard would actually measure.</p>
+        <div class="meta"><span>~20 pages</span><span>PDF</span><span class="arrow">Read →</span></div>
+      </a>
+
+      <a class="card c-signal" href="./whitepapers/Signal_Whitepaper_v1.0.pdf" target="_blank" rel="noopener">
+        <span class="tag"><span class="dot"></span>Published · Whitepaper</span>
+        <h3>Signal</h3>
+        <p class="subtitle">Prediction market infrastructure after Polymarket.</p>
+        <p class="desc">The infrastructure stack prediction markets need to scale past a handful of tokens. Market creation, liquidity bootstrapping, oracle resolution, creator incentives, and regulatory posture.</p>
+        <div class="meta"><span>~14 pages</span><span>PDF</span><span class="arrow">Read →</span></div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section id="briefs">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">03 · Strategic briefs</span>
+      <h2>Companion briefs</h2>
+    </div>
+    <p class="section-intro">Short strategic pieces — each companion to one whitepaper, answering the single hardest prioritization question that paper leaves open. Two pages, one decision.</p>
+
+    <div class="grid">
+
+      <a class="card brief c-tempo" href="./briefs/Tempo_Brief_WedgeSelection.pdf" target="_blank" rel="noopener">
+        <span class="tag"><span class="dot"></span>Brief · Tempo</span>
+        <h3>Start with DAOs</h3>
+        <p class="subtitle">Which recurring-payments vertical Tempo builds for first.</p>
+        <p class="desc">Argues for DAO contributor payroll as the wedge — the one category where every unit economic already works on crypto rails today.</p>
+        <div class="meta"><span>~4 min read</span><span class="arrow">Read →</span></div>
+      </a>
+
+      <a class="card brief c-polyglot" href="./briefs/Polyglot_Brief_V1User.pdf" target="_blank" rel="noopener">
+        <span class="tag"><span class="dot"></span>Brief · Polyglot</span>
+        <h3>One User, Not Everyone</h3>
+        <p class="subtitle">Which cross-chain user Polyglot serves in v1.</p>
+        <p class="desc">Why the DeFi power user — not the new consumer — is the only cohort in year one where willingness-to-pay exceeds switching cost.</p>
+        <div class="meta"><span>~4 min read</span><span class="arrow">Read →</span></div>
+      </a>
+
+      <a class="card brief c-someone" href="./briefs/Someone_Brief_Predicate.pdf" target="_blank" rel="noopener">
+        <span class="tag"><span class="dot"></span>Brief · Someone</span>
+        <h3>One Predicate First</h3>
+        <p class="subtitle">Which attestation Someone ships first.</p>
+        <p class="desc">Why unique-human for airdrops beats accredited-investor and KYC-tier as the v1 predicate — on demand, social acceptability, and compounding graph effects.</p>
+        <div class="meta"><span>~4 min read</span><span class="arrow">Read →</span></div>
+      </a>
+
+      <a class="card brief c-signal" href="./briefs/Signal_Brief_Sequencing.pdf" target="_blank" rel="noopener">
+        <span class="tag"><span class="dot"></span>Brief · Signal</span>
+        <h3>Desk Before Oracle</h3>
+        <p class="subtitle">Why Signal builds the trading desk before the protocol.</p>
+        <p class="desc">A contrarian sequencing argument — cash-flow positive in six months, and the desk's proprietary data is how you learn what the oracle actually needs to do.</p>
+        <div class="meta"><span>~4 min read</span><span class="arrow">Read →</span></div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section id="memos">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">04 · Product memos</span>
+      <h2>Tactical memos</h2>
+    </div>
+    <p class="section-intro">Two working memos from the PM side of the desk — one analytical, one operational.</p>
+
+    <div class="grid">
+
+      <a class="card c-memo" href="./memos/Wallet_Teardown_Memo.pdf" target="_blank" rel="noopener">
+        <span class="tag"><span class="dot"></span>Published · Memo</span>
+        <h3>Wallet Teardown</h3>
+        <p class="subtitle">Competitive analysis across Phantom, Rainbow, and MetaMask.</p>
+        <p class="desc">Feature matrix, jobs-to-be-done framing, and three recommended product moves for a Series B wallet. Written as if preparing for an internal product review.</p>
+        <div class="meta"><span>~8 min read</span><span class="arrow">Read →</span></div>
+      </a>
+
+      <a class="card c-memo" href="./memos/Roadmap_Memo_90Days.pdf" target="_blank" rel="noopener">
+        <span class="tag"><span class="dot"></span>Published · Memo</span>
+        <h3>90 Days</h3>
+        <p class="subtitle">How a new APM at a consumer crypto company spends a first quarter.</p>
+        <p class="desc">An onboarding plan — days 1-30 for evidence, days 31-60 for a thesis, days 61-90 for a ship. What to do, what to avoid, and the crypto-specific considerations.</p>
+        <div class="meta"><span>~10 min read</span><span class="arrow">Read →</span></div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">05 · Contact</span>
+      <h2>Get in touch</h2>
+    </div>
+    <p class="section-intro">Best reached by email. Open to remote roles, contract work, and conversations with founders and research leads.</p>
+
+    <dl class="contact-grid">
+      <dt>Email</dt>
+      <dd><a href="mailto:robert.schlage@gmail.com">robert.schlage@gmail.com</a></dd>
+
+      <dt>LinkedIn</dt>
+      <dd><a href="https://www.linkedin.com/in/robert-schlage-crypto-research" target="_blank" rel="noopener">linkedin.com/in/robert-schlage-crypto-research</a></dd>
+
+      <dt>GitHub</dt>
+      <dd><a href="https://github.com/robertschlage-star" target="_blank" rel="noopener">github.com/robertschlage-star</a></dd>
+    </dl>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>Built by Robert Schlage · Last updated April 2026</div>
+    <div>All work original and unaffiliated.</div>
+  </div>
+</footer>
+
+</body>
+</html>
